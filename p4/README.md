@@ -4,65 +4,66 @@
 
 ## Overview
 
-P4 integrates P2's MERT-based valence/arousal predictions and P3's CLAP audio-text similarity scores into a mood-based music recommendation system.
-
-The system ranks songs for five moods and activities: Relax, Study, Workout, Happy, and Sad.
+P4 integrates P2's MERT-based valence/arousal predictions and P3's frozen CLAP audio-text similarity scores into a mood-based music recommendation system supporting Relax, Study, Workout, Happy, and Sad.
 
 ## Implementation
 
-- Integrated P2's trained MERT + MLP valence/arousal predictions.
-- Integrated P3's real CLAP similarity scores.
-- Matched model outputs using song IDs.
-- Implemented a weighted ranking algorithm combining emotion similarity and CLAP similarity.
-- Tuned the ranking weights using development-set data only.
-- Built an interactive mood-selection dropdown.
-- Implemented top-10 song recommendations and CSV export.
-- Added automated tests for ranking and output validation.
+- Joined P2 and P3 outputs by song ID across 500 DEAM tracks.
+- Implemented normalized emotion similarity and CLAP similarity scoring.
+- Selected ranking weights using development-set data only.
+- Implemented an interactive mood dropdown and top-10 recommendations.
+- Added automated validation tests and CSV export.
+- Completed final evaluation on 75 held-out test songs.
 
 ## Ranking Method
 
-Emotion similarity is calculated using normalized Euclidean distance between a song's predicted valence/arousal and the target emotion coordinates.
+Emotion similarity is calculated using normalized Euclidean distance between predicted valence/arousal and the selected mood's target coordinates. CLAP scores are normalized separately for each mood.
 
-CLAP similarity scores are normalized separately for each mood.
+`score = 0.90 × emotion_similarity + 0.10 × clap_similarity`
 
-The combined ranking score is:
-
-`score = w × emotion_similarity + (1 − w) × clap_similarity`
-
-The global weight was selected using mean Spearman rank correlation against ground-truth emotion similarity on the development set.
-
-**Selected weights:**
-- Emotion similarity: 0.90
-- CLAP similarity: 0.10
+The weights were selected by maximizing mean development-set Spearman correlation across 21 candidate weight combinations. The selected weights were fixed before final test evaluation.
 
 ## Results
 
-- Successfully aligned P2 and P3 predictions for 500 DEAM songs.
-- Used 350 training, 75 development, and 75 held-out test songs.
-- Achieved mean development Spearman correlation of 0.6754 with the combined ranking.
-- P2 emotion-only ranking achieved 0.6600 under the same metric.
-- All five moods produced 10 unique recommendations.
-- All automated ranking tests passed.
-- Exported 50 development-set recommendations.
+Development-set mean Spearman correlation: 0.6754.
+
+### Held-out Test Results
+
+| Method | Mood-hit@10 | Mean Spearman |
+|---|---:|---:|
+| Random baseline (expected) | 0.2613 | — |
+| P2 only | 0.62 | 0.6894 |
+| P3 only | 0.60 | 0.6111 |
+| Combined | 0.64 | 0.7429 |
+
+### Combined Performance by Mood
+
+| Mood | Hit@10 |
+|---|---:|
+| Relax | 0.10 |
+| Study | 0.20 |
+| Workout | 1.00 |
+| Happy | 0.90 |
+| Sad | 1.00 |
+
+The combined ranking achieved the highest overall mood-hit@10 and Spearman correlation among the evaluated methods. All development and held-out ranking checks passed.
 
 ## Files
 
-- `ECE539_P4_P2_P3_Integrated.ipynb` — integrated recommendation system and interactive interface.
-- `P4_dev_weight_comparison.csv` — development-set ranking weight comparison.
-- `P4_P2_P3_DEV_top10.csv` — top-10 development recommendations for all five moods.
+- `ECE539_P4_Final_Evaluation.ipynb` — integrated pipeline, interface, and evaluation.
+- `P4_dev_weight_comparison.csv` — development-set weight tuning results.
+- `P4_P2_P3_DEV_top10.csv` — development recommendations.
+- `P4_test_metrics.csv` — detailed test metrics by method and mood.
+- `P4_test_summary.csv` — aggregate test performance.
+- `P4_test_top10.csv` — held-out recommendations.
+- `P4_test_hit10.png` — test performance comparison.
 
 ## Limitations
 
-- The ranking weights were selected using development-set labels.
-- The combined model has not been shown to outperform P2 alone on mood-hit@10.
-- Relax and Study remain difficult to distinguish using the available DEAM emotion labels.
-- The held-out test split has not been evaluated.
+- DEAM emotion annotations are used as a proxy for recommendation relevance rather than direct user preferences.
+- Relax and Study share the same evaluation quadrant, as do Workout and Happy.
+- CLAP improves aggregate performance but does not improve every mood.
+- The improvement in mood-hit@10 over P2 alone is small.
+- Evaluation is limited to 75 held-out songs.
 
-## Next Steps
-
-1. Evaluate the final ranking method on the held-out test set.
-2. Compare P2-only, P3-only, and combined recommendation performance.
-3. Analyze recommendation quality across the five moods.
-4. Prepare the final system demonstration.
-
-**Status:** P2/P3 integration completed and tested. Final evaluation pending.
+**Status:** Integration and final evaluation completed.
