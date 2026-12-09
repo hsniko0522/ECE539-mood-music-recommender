@@ -1,0 +1,5 @@
+model,target,split,R2,RMSE
+Linear Regression,valence_mean,dev,-1.6052687135093642,1.7405035329969247
+Linear Regression,arousal_mean,dev,-2.0065703288385937,2.1370844101473785
+Ridge (alpha=100),valence_mean,dev,0.21277799683904608,0.9567473308184551
+Ridge (alpha=100),arousal_mean,dev,0.3842516645958879,0.9671361477455513
