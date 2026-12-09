@@ -1,5 +1,8 @@
 (https://drive.google.com/drive/folders/1BvSJx0KPNfJgRjHMGdZJdhw1j9BqbudH?usp=sharing)
 
+# P1 - Data Preparation, Baseline, and Evaluation
+**Owner:** Abbey Meyers
+
 ## Overview:
 This prepares the DEAM dataset and implements baseline models to predict valence and arousal using openSMILE acoustic features.
 **Please use the song_split_ids.csv file in the google drive folder to work with the same train/dev/test splits.**
@@ -30,3 +33,14 @@ Run the ECE539_P1_DEAM (2).ipynb in colab. This notebook requires access to the 
 
 ## Limitations:
 The inital experiment uses 500 songs. Splits are song-level rather than artist grouped. The test set is reserved for final evaluation after model selection.
+
+## Supporting Files:
+
+- [`data/`](./data/) - The processed 500 song DEAM dataset containing acoustic features and corresponding valence and arousal values
+- [`models/`](./models/) — Saved linear regression and Ridge regression models. Additionally contains feature column information.
+- [`splits/`](./splits/) — Reproducible training, development, and testing datasets. This includes the songIDs used by other memebers.
+- [`results/`](./results/) — Contains baseline performance comparisons, regularization experiments, prediction plots, and error analysis. 
+
+The original DEAM annotations and acoustic feature files are available in the linked shared google Drive folder if needed for reproducing the full data preparation process. 
+
+
