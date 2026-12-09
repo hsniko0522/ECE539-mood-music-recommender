@@ -33,6 +33,7 @@ Run the ECE539_P1_DEAM (2).ipynb in colab. This notebook requires access to the 
 
 ## Limitations:
 The inital experiment uses 500 songs. Splits are song-level rather than artist grouped. The test set is reserved for final evaluation after model selection.
+The dataset was split at the song level rather than grouped by artist. P2's analysis showed 25 artists appearing in more than one partition. This could result in optimistic evaluation metrics.
 
 ## Supporting Files:
 
