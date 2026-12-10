@@ -23,6 +23,22 @@ Emotion similarity is calculated using normalized Euclidean distance between pre
 
 The weights were selected by maximizing mean development-set Spearman correlation across 21 candidate weight combinations. The selected weights were fixed before final test evaluation.
 
+## Setup and Reproduction
+
+1. Open `ECE539_P4_Final_Evaluation.ipynb` in Jupyter Notebook or Google Colab.
+2. Install the required dependencies:
+
+   `pip install numpy pandas scipy matplotlib ipython ipywidgets`
+
+3. Place the following input files in the notebook's working directory:
+   - `p2_va_for_p4.csv` — P2 emotion predictions
+   - `p3_clap_for_p4.csv` — P3 CLAP similarity scores
+   - `p3_clap_config.json` — mood configuration from P3
+   - `deam_combined_500.csv` — ground-truth emotion annotations
+
+4. Run all notebook cells sequentially.
+5. The notebook will select the ranking weight using the development split, evaluate the held-out test split, and export the recommendation results, evaluation metrics, and performance figure.
+
 ## Results
 
 Development-set mean Spearman correlation: 0.6754.
